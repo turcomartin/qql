@@ -9,6 +9,21 @@ A natural-language interface to a PostgreSQL database, powered by a locally-host
 
 The system is designed as a **tool, not a chatbot**. The model is not expected to have all the answers. User expertise combined with the tool produces better results than either alone — the interface is a force multiplier, not a replacement.
 
+## Try it
+
+You need [Docker](https://docs.docker.com/get-docker/). On a Mac, install [Ollama](https://ollama.com) too: it runs outside Docker so it can use your GPU. On Linux, set `OLLAMA_BASE_URL=http://ollama:11434` in `.env`.
+
+```bash
+git clone https://github.com/turcomartin/qql.git && cd qql
+cp .example.env .env    # then set your own QQL_READONLY_PASSWORD
+./start.sh
+```
+
+Open **http://localhost:8080**, choose the table, and ask your first question. The first start takes longer: it downloads the model, and the EDA agent reads your data. If something doesn't start, go to [Quick Start](#quick-start).
+
+> [!NOTE]
+> This is a project to learn and experiment with. It has no login and no rate limit, so keep it on your own machine. Read the SQL before you trust a number.
+
 ---
 
 ## Table of Contents
@@ -450,10 +465,10 @@ docker compose up -d --build            # rebuild everything
 
 ### First-run checklist
 
-1. Copy `.env.example` to `.env` and set a strong `QQL_READONLY_PASSWORD`
+1. Copy `.example.env` to `.env` and set a strong `QQL_READONLY_PASSWORD`. Check `LLM_MODEL` too: the example uses `qwen3.5`, and it takes priority over `OLLAMA_MODEL`. If you start by hand, pull that same model
 2. Run `./start.sh`
 3. Open **http://localhost:8080**
-4. Complete the onboarding (language selection → table selection)
+4. Complete the onboarding (table selection)
 5. EDA will have run automatically at startup — check `data_context.md` to see what was profiled
 
 ---
